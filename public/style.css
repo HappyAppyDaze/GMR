@@ -144,3 +144,41 @@
 
 /* Contact page */
 .contact-intro{max-width:720px;margin:16px 0 0;color:#fff;font-size:clamp(16px,2vw,21px);line-height:1.5;text-shadow:0 2px 8px #000}.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.contact-card{min-width:0;display:flex;flex-direction:column;gap:15px;padding:30px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-left:4px solid var(--pink);transition:border-color .2s,transform .2s}.contact-card:hover,.contact-card:focus-visible{border-color:var(--cyan);transform:translateY(-2px)}.contact-label{font-size:13px;letter-spacing:.14em;font-weight:800;color:var(--cyan)}.contact-card strong{font-size:clamp(17px,2vw,25px);overflow-wrap:anywhere}.contact-action{font-size:14px;color:var(--pink);font-weight:700}@media(max-width:620px){.contact-grid{grid-template-columns:1fr}.contact-card{padding:22px}}
+
+/* v2.3.5 — full-width banners using the actual uploaded image proportions.
+   The image begins at the top edge and is never stretched or cropped.
+   If text needs more room on a narrow screen, the banner can grow downward. */
+.hero,.page-hero{
+  width:100%;
+  height:auto;
+  min-height:min-content!important;
+  aspect-ratio:var(--gmr-banner-ratio, 2.4);
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-color:var(--black)!important;
+}
+.hero .inner{padding:clamp(20px,5vw,95px) 0}
+.hero:before{height:clamp(50px,10vw,110px)}
+.page-hero:before{height:clamp(50px,12vw,175px)}
+@media(max-width:620px){
+  .hero .inner{padding:20px 0 32px}
+  .hero h1{font-size:clamp(36px,10vw,64px);line-height:.86;overflow-wrap:anywhere}
+  .hero h2{font-size:clamp(18px,4.5vw,24px);margin-top:14px}
+  .hero .eyebrow,.page-hero .eyebrow{font-size:14px}
+  .page-hero .wrap{padding-top:16px;padding-bottom:56px}
+  .page-hero h1{font-size:clamp(32px,8vw,46px);line-height:1;overflow-wrap:anywhere}
+  .page-hero .contact-intro,.page-hero .sponsor-hero-subtitle{margin-top:10px!important}
+}
+
+/* Menu visibility controls: shared navigation and mobile menu. */
+#navlinks[hidden],#navlinks a[hidden],#menu[hidden]{display:none!important}
+.menu-visibility-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu-visibility-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);background:var(--panel2);cursor:pointer}
+.menu-visibility-control{display:flex;align-items:center;gap:10px}
+.menu-visibility-state{font-size:14px;color:var(--muted);min-width:24px}
+.admin .menu-visibility-control input{appearance:none;width:46px;height:26px;flex:none;padding:0;margin:0;border:1px solid var(--muted);border-radius:20px;background:#292b33;cursor:pointer;position:relative;transition:background .15s}
+.menu-visibility-control input:before{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+.admin .menu-visibility-control input:checked{background:var(--pink);border-color:var(--pink)}
+.menu-visibility-control input:checked:before{transform:translateX(20px)}
+.menu-visibility-control input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
